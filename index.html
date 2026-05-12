@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <div id="container"></div>
+    <button id="btn">Random Anime</button>
+
+    <script>
+        const url = "https://api.jikan.moe/v4/random/anime"
+        const container = document.getElementById("container")
+        const btn = document.getElementById("btn")
+
+        async function randomAnime() {
+            const response = await fetch(url)
+            const data = await response.json()
+
+            console.log(data)
+
+            container.innerHTML = `
+            <h2>${data.data.title}</h2>
+            <h2>${data.data.title_japanese}</h2>
+            <h2>${data.data.title_english}</h2>
+            <img src="${data.data.images.jpg.image_url}"width=300px">
+            `
+        }
+        btn.addEventListener("click", randomAnime)
+    </script>
+</body>
+
+</html>
